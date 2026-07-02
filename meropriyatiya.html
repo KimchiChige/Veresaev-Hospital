@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Научные мероприятия</title>
+    <link rel="stylesheet" href="style_index.css">
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.css' rel='stylesheet' />
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js'></script>
+    <style>
+        
+    </style>
+    
+</head>
+<body>
+    <section class="sec_one">
+        <h1>Научные мероприятия</h1>
+        <img src="emblema.jpg" alt="">
+        
+    </section>
+    
+    <section class="sec_two">
+        <a href="index.html" class="menu">Новости</a>
+        <a href="meropriyatiya.html" class="menu">Научные мероприятия</a>
+        <!-- <a href="personal.html" class="menu">Персонал</a> -->
+        <a href="mediakit.html" class="menu">Медиакит</a>
+        <a href="" class="menu">Меню буфета</a>
+        <a href="spravochnik.html" class="menu">Телефонный справочник</a>
+        <a href="calendar.html" class="menu">Календарь научных мероприятий</a>
+        <a href="https://cloud.dit.mos.ru/login" class="menu">Облако DIT</a>
+        <a href="https://web.tdm.mos.ru/login" class="menu">TDM чат</a>
+    </section>
+    <section style="height: 20px;"></section>
+
+    <section class="sec_twon">
+        <div id="eventsList"></div>
+    </section>
+
+    <script>
+        $(document).ready(function() {
+            const events = JSON.parse(localStorage.getItem('events')) || {};
+            const eventsList = $('#eventsList');
+    
+            // Получаем текущую дату
+            const today = moment().format('YYYY-MM-DD');
+    
+            // Удаляем прошедшие события
+            for (const date in events) {
+                if (date < today) {
+                    delete events[date];
+                }
+            }
+    
+            // Сохраняем обновленный список событий в localStorage
+            localStorage.setItem('events', JSON.stringify(events));
+    
+            // Отображение оставшихся событий
+            if (Object.keys(events).length > 0) {
+                eventsList.append('<h2>Запланированные мероприятия:</h2><ul></ul>');
+                const ul = eventsList.find('ul');
+    
+                for (const [date, title] of Object.entries(events)) {
+                    ul.append(`<li>${date}: ${title}</li>`);
+                }
+            } else {
+                eventsList.append('<p>Нет запланированных мероприятий.</p>');
+            }
+        });
+    </script>
+    
+    <img src="calendar.png" class="nauchimg">
+</body>
+</html>

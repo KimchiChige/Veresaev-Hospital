@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Городская клиническая больница имени В. В. Вересаева</title>
+    <link rel="stylesheet" href="style_index.css">
+    <script>
+        function setActive(link) {
+            const links = document.querySelectorAll('.menu');
+            links.forEach(function(item) {
+                item.classList.remove('active');
+            });
+            link.classList.add('active');
+        }
+    </script>
+</head>
+
+<!-- <nav>
+    <a href="#" class="link" data-section="section1">Секция 1</a>
+    <a href="#" class="link" data-section="section2">Секция 2</a>
+</nav>
+
+<main id="content">
+    <section id="section1">Контент секции 1</section>
+    <section id="section2" style="display: none;">Контент секции 2</section>
+</main> -->
+<body>
+    
+    <section class="sec_one">
+        <h1>Городская клиническая больница имени В. В. Вересаева</h1>
+        <img src="emblema.jpg" alt="">
+        
+    </section>
+    
+    <section class="sec_two">
+        <a href="index.html" class="menu">Новости</a>
+        <a href="meropriyatiya.html" class="menu" onclick="setActive(this)">Научные мероприятия</a>
+        <!-- <a href="personal.html" class="menu">Персонал</a> -->
+        <a href="mediakit.html" class="menu">Медиакит</a>
+        <a href="" class="menu">Меню буфета</a>
+        <a href="spravochnik.html" class="menu">Телефонный справочник</a>
+        <a href="calendar.html" class="menu">Календарь научных мероприятий</a>
+        <a href="https://cloud.dit.mos.ru/login" class="menu">Облако DIT</a>
+        <a href="https://web.tdm.mos.ru/login" class="menu">TDM чат</a>
+    </section>
+
+    <section style="background-color: rgb(128, 189, 243);" class="sec_three">
+        <a href="openfolder:////C://Users//User//OneDrive//Документы//для табов.docx">Файлы</a>
+    </section>
+
+    <section style="background-color: rgb(128, 189, 243);" class="sec_four"></section>
+    <section style="background-color: rgb(128, 189, 243);" class="sec_five">
+        <p style="background-color: red;">Экстренные вопросы</p>
+        <ul>
+            
+            <li>Канал для решения вопросов технической поддержки:</li>
+        </ul>
+        <img src="code.png" alt="">
+        <ul>
+            <li>Поддержка ЕМИАС с 9.00 до 18.00 - т. 1141, 1541, 1761</li>
+            <li>Техническая поддержка с 9.00 до 18.00 - т. 1424</li>
+            <li>Вопросы по работе внутренненго портала больницы - т. 1391</li>
+            <li>Единая справочная - т. 1291</li>
+            <li>Диспетчер пожарной охраны - т. 1401 (круглосуточно)</li>
+            <li>Найди нас там: 👇</li>
+        </ul>
+        <a href="https://vk.com/gkb81"><img src="vk.png" alt=""></a>
+        <a href="https://t.me/gkbveresaeva"><img src="tg.png" alt=""></a>
+        <a href="https://ok.ru/group/56100215914623"><img src="ok.png" alt=""></a>
+    </section>
+
+    <section class="sec_seven">
+        <figure>
+            <img src="6.png" class="img6">
+            <a href="dolgoletie.html" class="img7a"><figcaption class="pod6">Старт новогодних экскурсий для москвичей старшего поколения</figcaption></a>
+        </figure>
+        <figure>
+            <img src="7.png" class="img7">
+            <a href="hirurgi.html" class="img7a"><figcaption class="pod7">Эндоваскулярные хирурги ГКБ им. В.В. Вересаева – первые в России, первые в Москве</figcaption></a>
+        </figure>
+    </section>
+
+
+</body>
+</html>
